@@ -1,0 +1,415 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeCare Hospital</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+   /* ===== Top Bar ===== */
+.top-bar .para {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #001f3f;
+    color: white;
+    padding: 8px 10px;
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ===== Navbar ===== */
+.logo-img {
+    height: 50px;
+}
+
+.logo-text {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    padding: 6px 10px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+/* ===== Carousel ===== */
+.carousel-item {
+    height: 100vh;
+}
+
+.carousel-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* ===== Remove gaps ===== */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== About Section ===== */
+#about h1 {
+    text-align: center;
+}
+
+#about p {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* Vision box */
+.vision {
+    margin-top: 20px;
+    text-align: center;
+    background: rgb(231, 224, 224);
+    border-radius: 25px;
+    padding: 20px;
+}
+
+/* ===== Departments ===== */
+.departments {
+    text-align: center;
+    padding: 50px 20px;
+    margin-bottom: 0;
+}
+
+.departments h1 {
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+/* ===== Grid ===== */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ===== Card (UPDATED DESIGN) ===== */
+.card {
+    background: white; /* NEW */
+    border-left: 5px solid #007bff; /* NEW */
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Icon ===== */
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* ===== Title ===== */
+.card h3 {
+    margin: 10px 0;
+}
+
+/* ===== Description ===== */
+.card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Button ===== */
+.card button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background: #0056b3;
+}
+
+/* ===== Emergency Section ===== */
+.emergency {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1587745416684-47953f16f02f") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background: rgba(200, 0, 0, 0.85);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  text-align: center;
+  color: white;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.content h1 {
+  font-size: 32px;
+}
+
+.content p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+/* ===== Buttons ===== */
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.call {
+  background: #e0e0e0;
+}
+
+.ambulance {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+
+    .carousel-item {
+        height: 50vh;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links a {
+        width: 100%;
+    }
+}
+</style>
+
+
+</head>
+
+<body style="margin:0px;">
+
+<!-- ===== Top Bar ===== -->
+<div class="top-bar">
+   <p class="para">
+     📞 Emergency: 108 &ensp; 🚑 +91 9876543210 &ensp; ✉️ info@lifecare.com
+   </p>
+
+   <marquee style="background-color:rgb(6, 234, 25);color:black;">
+        Welcome to LifeCare Hospital • 24/7 Emergency • Expert Doctors • Quality Care  
+        &ensp;&ensp;
+        Click this link for Appointment 
+        &ensp;<a href="appointment.html"><mark>BOOK APPOINTMENT</mark></a> 
+        &ensp;&ensp;
+        Departments: Cardiology, Neurology, Pediatrics, Emergency 
+        &ensp;&ensp;
+        New doctor joining: Dr. Arun Sharma - Cardiology 
+        &ensp;&ensp;
+        Free health check-up camp on 25th Feb, register now. 
+        &ensp;&ensp;
+        Stay hydrated! Drink at least 8 glasses of water daily.
+   </marquee>
+</div> <!-- ✅ FIXED missing closing div -->
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="logo.png" class="logo-img me-2">
+      <span class="logo-text">LifeCare Hospital</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#">Doctors</a></li>
+            <li><a href="#">Departments</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="login.html" class="btn btn-primary text-light">Login</a></li>
+        </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== Carousel ===== -->
+<div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active" data-bs-interval="10000">
+      <img src="img1.png" class="d-block w-100">
+    </div>
+
+    <div class="carousel-item" data-bs-interval="2000">
+      <img src="3.jpg" class="d-block w-100">
+    </div>
+
+    <div class="carousel-item">
+      <img src="images.jpg" class="d-block w-100">
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ===== About ===== -->
+<section id="about" class="container my-5">
+
+<h1 style="text-align: center;">About LifeCare Hospital</h1>
+
+<p>
+LifeCare Hospital has been at the forefront of healthcare excellence for over 15 years.
+Providing world-class medical services with compassion and dedication.
+</p>
+
+<div class="vision">
+  <h4>Our Vision</h4>
+  <p>To be the most trusted healthcare provider.</p>
+</div>
+
+</section>
+
+<!-- ===== Departments ===== -->
+<section class="departments">
+    <h1>Departments</h1>
+
+    <p class="subtitle">
+        Comprehensive medical care across multiple specialties with expert doctors and modern facilities
+    </p>
+
+<div class="doctor-grid">
+
+    <div class="card">
+        <h3>❤️<br>Cardiology</h3>
+        <p>Heart care with advanced facilities.</p>
+        <button>Learn More</button>
+    </div>
+
+    <div class="card">
+        <h3>🧠<br>Neurology</h3>
+        <p>Brain and nervous system treatment.</p>
+        <button>Learn More</button>
+    </div>
+
+    <div class="card">
+        <h3>🦴<br>Orthopedics</h3>
+        <p>Bone and joint care.</p>
+        <button>Learn More</button>
+    </div>
+
+    <div class="card">
+        <h3>🔬<br>Laboratory</h3>
+        <p>Advanced diagnostic services.</p>
+        <button>Learn More</button>
+    </div>
+
+    <div class="card">
+        <h3>👩‍⚕️<br>Gynecology</h3>
+        <p>Women's health services.</p>
+        <button>Learn More</button>
+    </div>
+
+    <div class="card">
+        <h3>👶<br>Pediatrics</h3>
+        <p>Child healthcare services.</p>
+        <button>Learn More</button>
+    </div>
+
+</div>
+</section>
+
+<!-- ===== Emergency ===== -->
+<section class="emergency">
+  <div class="overlay">
+    <div class="content">
+
+      <div class="icon">🚑</div>
+
+      <h1>24/7 Emergency Care Available</h1>
+      <p>Our emergency department is always ready</p>
+
+      <div class="buttons">
+        <button class="btn call">📞 Call Emergency: 108</button>
+        <button class="btn ambulance">🚑 Ambulance: +91 9876543210</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
